@@ -1,5 +1,5 @@
 import math
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageDraw, ImageFont
 
 def create_cyberpunk_shield_logo(output_path="mcp_shield_logo_512.png"):
     size = (512, 512)
@@ -30,12 +30,8 @@ def create_cyberpunk_shield_logo(output_path="mcp_shield_logo_512.png"):
         (117, 100),  # Top left shoulder
     ]
 
-    # Glowing outer border
-    glow_color = (0, 229, 255, 180)   # Neon Cyan
-    accent_color = (138, 43, 226, 200) # Electric Violet
+    # Outer plate
     fill_color = (14, 22, 36, 255)     # Dark slate armor plate
-
-    # Draw outer plate
     draw.polygon(shield_outer, fill=fill_color, outline=(0, 229, 255, 255), width=4)
 
     # Inner Shield (Accent line)

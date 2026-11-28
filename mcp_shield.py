@@ -6,10 +6,10 @@ Zero-RCE WAF vectors (PHP2Shell, Node2Shell, x402 Drain, JNDI, SSRF), and Zero-L
 
 Zero dependencies. Air-gapped operation. SHA-256 + SHA3-512 Merkle Root + HMAC-SHA3-512 Attestation.
 """
-import re, json, hashlib, hmac, ast, os, sys, subprocess
+import re, json, hashlib, hmac, ast, os, sys
 from datetime import datetime, timezone
-from dataclasses import dataclass, field
-from typing import Optional, List, Dict, Any, Union, Tuple
+from dataclasses import dataclass
+from typing import List, Dict, Any, Union, Tuple
 from pathlib import Path
 
 # ── Domain Separation Key for Deterministic SQAV5A Attestation ────
@@ -298,8 +298,9 @@ class MCPShield:
                 if pkg in AFFECTED_FRAMEWORKS:
                     alerts.append({"package": pkg, "severity": AFFECTED_FRAMEWORKS[pkg], "source": str(filepath)})
                     self._framework_alerts.append(alerts[-1])
-        except (OSError, PermissionError):
-            pass
+        except (OSError, PermissionError) as exc:
+            # File read error or unreadable dependency file - ignore safely
+            alerts.append({"package": "unknown", "severity": "LOW", "source": f"{filepath} (unreadable: {exc})"})
         return alerts
 
     # ── Category C: Tool Schema Validation ───────────────────────────
@@ -482,8 +483,9 @@ class MCPShield:
                                         )
                                         findings.append(f)
                                         self._findings.append(f)
-                    except Exception:
-                        pass
+                    except (OSError, json.JSONDecodeError, UnicodeDecodeError):
+                        # Skip files that cannot be decoded as client configurations
+                        continue
                 elif p.is_dir():
                     findings.extend(self.scan_directory(p))
         return findings

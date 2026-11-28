@@ -1,7 +1,5 @@
-import os, json, zipfile, shutil
-from datetime import datetime, timezone
+import json, zipfile
 from pathlib import Path
-from mcp_shield import MCPShield
 
 def create_bundle():
     base_dir = Path(r"C:\Users\trish\.gemini\antigravity\scratch\trishula-mcp-shield")

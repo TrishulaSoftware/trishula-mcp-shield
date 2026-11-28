@@ -178,7 +178,8 @@ def main():
             continue
         try:
             req = json.loads(line)
-        except Exception:
+        except json.JSONDecodeError as exc:
+            sys.stderr.write(f"Malformed JSON-RPC frame ignored: {exc}\n")
             continue
 
         method = req.get("method")

@@ -1,9 +1,9 @@
 """Trishula MCP Shield — Test Suite (35 tests across 6 categories)"""
-import os, sys, json, tempfile, hashlib
+import os, sys, json, tempfile
 from pathlib import Path
 sys.stdout.reconfigure(encoding='utf-8')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from mcp_shield import MCPShield, UNSAFE_PATTERNS, AFFECTED_FRAMEWORKS, Finding
+from mcp_shield import MCPShield
 
 PASSED = 0; FAILED = 0
 def test(name, cond):
