@@ -4,7 +4,12 @@
 
 Trishula MCP Shield is an air-gapped, zero-dependency security scanner, Python AST verifier, and runtime JSON-RPC 2.0 firewall built under **Trishula Doctrine & SQA v5.2 Ascended (`SQAV5A`)**. It protects AI agents, developers, and enterprises from compromised MCP servers, prompt injection in tool definitions, unauthenticated STDIO command execution, global RCE exploit waves (PHP2Shell, Node2Shell, x402 Drain), and supply chain poisoning.
 
-[![CI](https://github.com/TrishulaSoftware/trishula-mcp-shield/actions/workflows/ci.yml/badge.svg)](https://github.com/TrishulaSoftware/trishula-mcp-shield/actions)
+[![PyPI](https://img.shields.io/pypi/v/trishula-mcp-shield?color=blue&label=PyPI)](https://pypi.org/project/trishula-mcp-shield/)
+[![CI Verify](https://github.com/TrishulaSoftware/trishula-mcp-shield/actions/workflows/ci-verify.yml/badge.svg)](https://github.com/TrishulaSoftware/trishula-mcp-shield/actions/workflows/ci-verify.yml)
+[![Cross-OS Matrix](https://github.com/TrishulaSoftware/trishula-mcp-shield/actions/workflows/cross-os-matrix.yml/badge.svg)](https://github.com/TrishulaSoftware/trishula-mcp-shield/actions/workflows/cross-os-matrix.yml)
+[![CodeQL](https://github.com/TrishulaSoftware/trishula-mcp-shield/actions/workflows/codeql.yml/badge.svg)](https://github.com/TrishulaSoftware/trishula-mcp-shield/actions/workflows/codeql.yml)
+[![Bandit SAST](https://github.com/TrishulaSoftware/trishula-mcp-shield/actions/workflows/bandit-sast.yml/badge.svg)](https://github.com/TrishulaSoftware/trishula-mcp-shield/actions/workflows/bandit-sast.yml)
+[![Docker GHCR](https://github.com/TrishulaSoftware/trishula-mcp-shield/actions/workflows/docker-ghcr.yml/badge.svg)](https://github.com/TrishulaSoftware/trishula-mcp-shield/actions/workflows/docker-ghcr.yml)
 ![Tests](https://img.shields.io/badge/tests-75%2F75%20passing-brightgreen)
 ![SQA](https://img.shields.io/badge/SQA-v5.2%20Ascended-purple)
 ![Dependencies](https://img.shields.io/badge/dependencies-0%20(pure%20stdlib)-blue)
