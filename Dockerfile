@@ -1,5 +1,5 @@
 # Trishula MCP Shield - Sovereign Container Image
-FROM python:3.12-slim-bookworm
+FROM python:3.15-slim-bookworm
 
 LABEL org.opencontainers.image.title="Trishula MCP Shield" \
       org.opencontainers.image.description="MCP Protocol Security Scanner & Runtime WAF. Zero dependencies." \
